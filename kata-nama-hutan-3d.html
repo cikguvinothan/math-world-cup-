@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Jom Teroka Hutan Malaysia - SMK BUD2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',Arial;background:#0a2f1f;overflow:hidden;color:#fff}
+.stage{width:100vw;height:100vh;position:relative;perspective:1000px;background:radial-gradient(circle at center,#1a5c3a 0%,#0a2f1f 80%)}
+.scene{width:100%;height:100%;position:absolute;opacity:0;transition:opacity 1s;transform-style:preserve-3d}
+.scene.active{opacity:1}
+.obj-3d{position:absolute;font-size:6.5rem;transform-style:preserve-3d;animation:float3d 4s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,0.6))}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateY(0deg) scale(1)}50%{transform:translateY(-25px) rotateY(180deg) scale(1.1)}}
+.text-3d{position:absolute;font-size:3.2rem;font-weight:900;text-shadow:0 10px 30px rgba(0,0,0,0.8);transform:translateZ(50px);animation:popIn 0.8s ease-out;text-align:center}
+@keyframes popIn{0%{transform:translateZ(-200px) scale(0);opacity:0}100%{transform:translateZ(50px) scale(1);opacity:1}}
+.sub-title{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font-size:1.5rem;background:rgba(0,0,0,0.8);padding:12px 35px;border-radius:50px;border:3px solid #28a745}
+.timer-bar{position:absolute;top:0;left:0;height:8px;background:linear-gradient(90deg,#28a745,#FFD700);width:0%;transition:width 1s linear}
+.kredit{position:absolute;bottom:20px;right:20px;font-size:0.8rem;opacity:0.7}
+.btn-start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:30px 60px;font-size:2rem;border:none;border-radius:50px;background:linear-gradient(45deg,#28a745,#20c997);color:#fff;cursor:pointer;font-weight:900;box-shadow:0 20px 50px rgba(40,167,69,0.6);z-index:999}
+.btn-start:hover{transform:translate(-50%,-50%) scale(1.1)}
+.kelip{animation:kelip 1s infinite}
+@keyframes kelip{0%,100%{opacity:1}50%{opacity:0.3}}
+.gerak{animation:gerakKiriKanan 3s ease-in-out infinite}
+@keyframes gerakKiriKanan{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="timer-bar" id="timer"></div>
+  <button class="btn-start" id="startBtn" onclick="mula()">🌳 MASUK HUTAN</button>
+
+  <!-- Scene 1: Intro 0-8s -->
+  <div class="scene" id="s1">
+    <div class="obj-3d" style="top:20%;left:50%;transform:translateX(-50%);font-size:9rem">🌲</div>
+    <div class="text-3d" style="top:55%;left:50%;transform:translate(-50%,-50%) translateZ(50px)">HUTAN MALAYSIA</div>
+    <div class="sub-title">Khazanah negara kita!</div>
+  </div>
+
+  <!-- Scene 2: Flora 8-18s -->
+  <div class="scene" id="s2">
+    <div class="obj-3d" style="top:15%;left:15%">🌳</div>
+    <div class="obj-3d" style="top:15%;right:15%">🌺</div>
+    <div class="obj-3d" style="top:60%;left:25%">🍄</div>
+    <div class="obj-3d" style="top:65%;right:25%">🌿</div>
+    <div class="text-3d" style="top:50%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.8rem;color:#28a745">TUMBUHAN</div>
+    <div class="sub-title">Pokok Meranti, Rafflesia, Cendawan, Buluh</div>
+  </div>
+
+  <!-- Scene 3: Fauna Besar 18-28s -->
+  <div class="scene" id="s3">
+    <div class="obj-3d" style="top:15%;left:20%">🐯</div>
+    <div class="obj-3d" style="top:15%;right:20%">🐘</div>
+    <div class="obj-3d" style="top:60%;left:15%">🦏</div>
+    <div class="obj-3d" style="top:65%;right:15%">🐻</div>
+    <div class="text-3d" style="top:50%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.8rem;color:#FFD700">HAIWAN BESAR</div>
+    <div class="sub-title">Harimau Malaya, Gajah, Badak, Beruang</div>
+  </div>
+
+  <!-- Scene 4: Burung & Serangga 28-38s -->
+  <div class="scene" id="s4">
+    <div class="obj-3d gerak" style="top:20%;left:20%">🦜</div>
+    <div class="obj-3d gerak" style="top:20%;right:20%">🦋</div>
+    <div class="obj-3d" style="top:65%;left:25%">🐝</div>
+    <div class="obj-3d" style="top:65%;right:25%">🕷️</div>
+    <div class="text-3d" style="top:50%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.5rem;color:#20c997">BURUNG & SERANGGA</div>
+    <div class="sub-title">Enggang, Rama-rama, Lebah, Labah-labah</div>
+  </div>
+
+  <!-- Scene 5: Sungai & Air Terjun 38-48s -->
+  <div class="scene" id="s5">
+    <div class="obj-3d" style="top:20%;left:50%;transform:translateX(-50%);font-size:9rem">🏞️</div>
+    <div class="obj-3d kelip" style="top:60%;left:30%">💧</div>
+    <div class="obj-3d kelip" style="top:60%;right:30%">🐟</div>
+    <div class="text-3d" style="top:45%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.8rem;color:#007bff">SUNGAI & AIR TERJUN</div>
+    <div class="sub-title">Air jernih, Ikan Kelah, Udang Galah</div>
+  </div>
+
+  <!-- Scene 6: Orang Asli 48-58s -->
+  <div class="scene" id="s6">
+    <div class="obj-3d" style="top:30%;left:50%;transform:translateX(-50%);font-size:8rem">👨‍👩‍👧‍👦</div>
+    <div class="obj-3d" style="top:65%;left:25%">🏹</div>
+    <div class="obj-3d" style="top:65%;right:25%">🛖</div>
+    <div class="text-3d" style="top:50%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.5rem;color:#8B4513">ORANG ASLI</div>
+    <div class="sub-title">Penjaga hutan. Hidup harmoni dengan alam</div>
+  </div>
+
+  <!-- Scene 7: Bunyi Hutan 58-70s -->
+  <div class="scene" id="s7">
+    <div class="obj-3d kelip" style="top:25%;left:50%;transform:translateX(-50%);font-size:8rem">🎵</div>
+    <div class="text-3d" style="top:55%;left:50%;transform:translate(-50%,-50%) translateZ(50px);font-size:2.3rem">DENGAR BUNYI HUTAN</div>
+    <div class="sub-title">Kicau burung, Deru air, Ungka bersahut-sahutan</div>
+  </div>
+
+  <!-- Scene 8: Outro 70-80s -->
+  <div class="scene" id="s8">
+    <div class="obj-3d" style="top:50%;left:50%;transform:translate(-50%,-50%);font-size:11rem">🌏</div>
+    <div class="text-3d" style="top:20%;left:50%;transform:translateX(-50%) translateZ(50px);font-size:2.8rem">JAGA HUTAN KITA!</div>
+    <div class="sub-title">Hutan paru-paru dunia. Warisan untuk anak cucu 💚</div>
+  </div>
+
+  <div class="kredit">Vinothan S.Ramayah - SMK BUD2</div>
+</div>
+
+<script>
+let scene = 0;
+const scenes = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+const durasi = [8000,10000,10000,10000,10000,10000,12000,10000]; // 80s total
+const teks = [
+  "Selamat datang ke Hutan Malaysia! Hutan kita kaya dengan khazanah alam semula jadi.",
+  "Tengok tumbuhan dalam hutan. Ada pokok meranti yang tinggi. Bunga Rafflesia yang terbesar di dunia. Cendawan dan pokok buluh.",
+  "Hutan juga rumah haiwan besar. Harimau Malaya yang gagah. Gajah Asia. Badak sumbu. Dan beruang matahari.",
+  "Di udara ada burung enggang dan rama-rama berwarna-warni. Di tanah ada lebah madu dan labah-labah.",
+  "Hutan ada sungai dan air terjun yang cantik. Airnya jernih dan sejuk. Ada ikan kelah dan udang galah.",
+  "Orang Asli tinggal di hutan. Mereka penjaga hutan. Mereka hidup harmoni dengan alam sejak beratus tahun.",
+  "Pejam mata. Dengar bunyi hutan. Burung berkicau. Air sungai menderu. Ungka bersahut-sahutan di pagi hari.",
+  "Hutan sangat penting. Hutan ialah paru-paru dunia. Hutan bagi kita udara bersih. Jom kita jaga hutan kita. Sayangi alam sekitar untuk anak cucu kita!"
+];
+
+function cakap(teks){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'ms-MY';
+    u.rate = 0.85;
+    u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  }
+}
+
+function mula(){
+  document.getElementById('startBtn').style.display='none';
+  nextScene();
+}
+
+function nextScene(){
+  if(scene > 0) document.getElementById(scenes[scene-1]).classList.remove('active');
+  if(scene >= scenes.length){
+    document.getElementById('startBtn').style.display='block';
+    document.getElementById('startBtn').innerText='🔄 TEROKA LAGI';
+    scene = 0;
+    return;
+  }
+
+  document.getElementById(scenes[scene]).classList.add('active');
+  cakap(teks[scene]);
+  document.getElementById('timer').style.width = ((scene+1)/scenes.length)*100+'%';
+  setTimeout(()=>{scene++;nextScene()}, durasi[scene]);
+}
+</script>
+</body>
+</html>
