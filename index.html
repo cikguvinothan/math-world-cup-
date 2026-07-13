@@ -42,7 +42,7 @@ const L=[
 {t:"Level 9: Tambah 2 Digit",q:"12 + 6 = ?",o:[16,17,18,19],a:2},
 {t:"Level 10: Tolak 2 Digit",q:"18 - 9 = ?",o:[7,8,9,10],a:2},
 {t:"Level 11: Darab Sifir 3",q:"3 × 4 = ?",o:[10,11,12,13],a:2},
-{t:"Level 12: Bahagi Sifir 5",q:"20 ÷ 5 = ?",o:[2,3,4,5],a:3},
+{t:"Level 12: Bahagi Sifir 5",q:"20 ÷ 5 = ?",o:[2,3,4,5],a:2},
 {t:"Level 13: Tambah",q:"25 + 10 = ?",o:[33,34,35,36],a:2},
 {t:"Level 14: Tolak",q:"30 - 12 = ?",o:[16,17,18,19],a:2},
 {t:"Level 15: Darab Sifir 4",q:"4 × 6 = ?",o:[22,23,24,25],a:2},
@@ -52,7 +52,6 @@ const L=[
 {t:"Level 19: Soalan Berayat 2",q:"20 biji epal ÷ 4 orang. Seorang dapat?",o:[3,4,5,6],a:2},
 {t:"Level 20: Soalan Berayat 3",q:"9 × 3 = ?",o:[25,26,27,28],a:2}
 ];
-
 function play(s){document.getElementById(s).play().catch(e=>{})}
 function confetti(){for(let i=0;i<50;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=`hsl(${Math.random()*360},100%,50%)`;c.style.animationDelay=Math.random()*2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3000)}}
 function start(){lv=0;sc=0;play('bgm');upSc();show()}
